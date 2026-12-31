@@ -46,6 +46,7 @@ body{min-height:100vh;padding:0 0 80px}
 .likert-table td:first-child{text-align:left;font-size:13px;line-height:1.35}
 .likert-table tr:nth-child(even){background:var(--paper-warm)}
 .likert-table input[type="radio"]{width:18px;height:18px;cursor:pointer}
+.likert-table input.avg-input{width:90px;padding:6px 8px;font-size:14px;text-align:center;border:1px solid var(--line);border-radius:6px}
 .btn{padding:13px 26px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;border:none;transition:background 0.2s}
 .btn-primary{background:var(--navy);color:#fff;width:100%}
 .btn-primary:hover{background:var(--navy-soft)}
@@ -256,20 +257,20 @@ body{min-height:100vh;padding:0 0 80px}
   <!-- SECTION D -->
   <div class="card">
     <div class="section-label">Section D: Course Evaluation (Completed by Attendees)</div>
-    <p class="lede">Attendees rate each item on a 1 to 5 scale. Enter the average score for each item across all attendees. If collecting individually, average the responses after class.</p>
+    <p class="lede">Attendees rate each item on a 1 to 5 scale in the post-test. The class averages fill in automatically when you select the session. Review them, and adjust only if needed.</p>
     <table class="likert-table">
-      <thead><tr><th>Statement</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+      <thead><tr><th>Statement</th><th>Average (1 to 5)</th></tr></thead>
       <tbody>
-        <tr><td>Before the course, I would rate my knowledge, skills, and abilities in this subject as:</td><td><input type="radio" name="d1" value="1"/></td><td><input type="radio" name="d1" value="2"/></td><td><input type="radio" name="d1" value="3"/></td><td><input type="radio" name="d1" value="4"/></td><td><input type="radio" name="d1" value="5"/></td></tr>
-        <tr><td>After the course, I would rate my knowledge, skills, and abilities in this subject as:</td><td><input type="radio" name="d2" value="1"/></td><td><input type="radio" name="d2" value="2"/></td><td><input type="radio" name="d2" value="3"/></td><td><input type="radio" name="d2" value="4"/></td><td><input type="radio" name="d2" value="5"/></td></tr>
-        <tr><td>The training objectives and outcomes are explicitly stated and understandable.</td><td><input type="radio" name="d3" value="1"/></td><td><input type="radio" name="d3" value="2"/></td><td><input type="radio" name="d3" value="3"/></td><td><input type="radio" name="d3" value="4"/></td><td><input type="radio" name="d3" value="5"/></td></tr>
-        <tr><td>The course provided the knowledge and skills I need to accomplish the job for which I am receiving training.</td><td><input type="radio" name="d4" value="1"/></td><td><input type="radio" name="d4" value="2"/></td><td><input type="radio" name="d4" value="3"/></td><td><input type="radio" name="d4" value="4"/></td><td><input type="radio" name="d4" value="5"/></td></tr>
-        <tr><td>Materials are presented in realistic job scenarios that I can easily transfer to my job.</td><td><input type="radio" name="d5" value="1"/></td><td><input type="radio" name="d5" value="2"/></td><td><input type="radio" name="d5" value="3"/></td><td><input type="radio" name="d5" value="4"/></td><td><input type="radio" name="d5" value="5"/></td></tr>
-        <tr><td>Based on the training, I am fully capable of implementing the skills I learned.</td><td><input type="radio" name="d6" value="1"/></td><td><input type="radio" name="d6" value="2"/></td><td><input type="radio" name="d6" value="3"/></td><td><input type="radio" name="d6" value="4"/></td><td><input type="radio" name="d6" value="5"/></td></tr>
-        <tr><td>The course content is appropriate for someone within my professional field.</td><td><input type="radio" name="d7" value="1"/></td><td><input type="radio" name="d7" value="2"/></td><td><input type="radio" name="d7" value="3"/></td><td><input type="radio" name="d7" value="4"/></td><td><input type="radio" name="d7" value="5"/></td></tr>
-        <tr><td>The course content is appropriate for someone with my level of experience.</td><td><input type="radio" name="d8" value="1"/></td><td><input type="radio" name="d8" value="2"/></td><td><input type="radio" name="d8" value="3"/></td><td><input type="radio" name="d8" value="4"/></td><td><input type="radio" name="d8" value="5"/></td></tr>
-        <tr><td>Overall, the course met my needs and expectations.</td><td><input type="radio" name="d9" value="1"/></td><td><input type="radio" name="d9" value="2"/></td><td><input type="radio" name="d9" value="3"/></td><td><input type="radio" name="d9" value="4"/></td><td><input type="radio" name="d9" value="5"/></td></tr>
-        <tr><td>Overall, the course is effective in meeting the goals and objectives of the course.</td><td><input type="radio" name="d10" value="1"/></td><td><input type="radio" name="d10" value="2"/></td><td><input type="radio" name="d10" value="3"/></td><td><input type="radio" name="d10" value="4"/></td><td><input type="radio" name="d10" value="5"/></td></tr>
+        <tr><td>Before the course, I would rate my knowledge, skills, and abilities in this subject as:</td><td><input type="number" class="avg-input" id="d1" name="d1" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>After the course, I would rate my knowledge, skills, and abilities in this subject as:</td><td><input type="number" class="avg-input" id="d2" name="d2" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The training objectives and outcomes are explicitly stated and understandable.</td><td><input type="number" class="avg-input" id="d3" name="d3" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The course provided the knowledge and skills I need to accomplish the job for which I am receiving training.</td><td><input type="number" class="avg-input" id="d4" name="d4" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>Materials are presented in realistic job scenarios that I can easily transfer to my job.</td><td><input type="number" class="avg-input" id="d5" name="d5" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>Based on the training, I am fully capable of implementing the skills I learned.</td><td><input type="number" class="avg-input" id="d6" name="d6" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The course content is appropriate for someone within my professional field.</td><td><input type="number" class="avg-input" id="d7" name="d7" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The course content is appropriate for someone with my level of experience.</td><td><input type="number" class="avg-input" id="d8" name="d8" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>Overall, the course met my needs and expectations.</td><td><input type="number" class="avg-input" id="d9" name="d9" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>Overall, the course is effective in meeting the goals and objectives of the course.</td><td><input type="number" class="avg-input" id="d10" name="d10" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
       </tbody>
     </table>
   </div>
@@ -277,18 +278,19 @@ body{min-height:100vh;padding:0 0 80px}
   <!-- SECTION E -->
   <div class="card">
     <div class="section-label">Section E: Instructor Evaluation (Completed by Attendees)</div>
+    <p class="lede">These averages also fill in automatically from the post-test when you select the session.</p>
     <table class="likert-table">
-      <thead><tr><th>Statement</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+      <thead><tr><th>Statement</th><th>Average (1 to 5)</th></tr></thead>
       <tbody>
-        <tr><td>The instructor(s) were prepared.</td><td><input type="radio" name="e1" value="1"/></td><td><input type="radio" name="e1" value="2"/></td><td><input type="radio" name="e1" value="3"/></td><td><input type="radio" name="e1" value="4"/></td><td><input type="radio" name="e1" value="5"/></td></tr>
-        <tr><td>The instructor(s) used instructional time effectively.</td><td><input type="radio" name="e2" value="1"/></td><td><input type="radio" name="e2" value="2"/></td><td><input type="radio" name="e2" value="3"/></td><td><input type="radio" name="e2" value="4"/></td><td><input type="radio" name="e2" value="5"/></td></tr>
-        <tr><td>The instructor(s) demonstrated thorough knowledge of course content.</td><td><input type="radio" name="e3" value="1"/></td><td><input type="radio" name="e3" value="2"/></td><td><input type="radio" name="e3" value="3"/></td><td><input type="radio" name="e3" value="4"/></td><td><input type="radio" name="e3" value="5"/></td></tr>
-        <tr><td>The instructor(s) were able to answer questions clearly and understandably.</td><td><input type="radio" name="e4" value="1"/></td><td><input type="radio" name="e4" value="2"/></td><td><input type="radio" name="e4" value="3"/></td><td><input type="radio" name="e4" value="4"/></td><td><input type="radio" name="e4" value="5"/></td></tr>
-        <tr><td>The instructor(s) conducted the course in a skilled and competent manner.</td><td><input type="radio" name="e5" value="1"/></td><td><input type="radio" name="e5" value="2"/></td><td><input type="radio" name="e5" value="3"/></td><td><input type="radio" name="e5" value="4"/></td><td><input type="radio" name="e5" value="5"/></td></tr>
-        <tr><td>The instructor(s) encouraged student participation.</td><td><input type="radio" name="e6" value="1"/></td><td><input type="radio" name="e6" value="2"/></td><td><input type="radio" name="e6" value="3"/></td><td><input type="radio" name="e6" value="4"/></td><td><input type="radio" name="e6" value="5"/></td></tr>
-        <tr><td>The instructor(s) fostered a positive and stimulating learning environment.</td><td><input type="radio" name="e7" value="1"/></td><td><input type="radio" name="e7" value="2"/></td><td><input type="radio" name="e7" value="3"/></td><td><input type="radio" name="e7" value="4"/></td><td><input type="radio" name="e7" value="5"/></td></tr>
-        <tr><td>The instructor(s) covered all of the course learning objectives.</td><td><input type="radio" name="e8" value="1"/></td><td><input type="radio" name="e8" value="2"/></td><td><input type="radio" name="e8" value="3"/></td><td><input type="radio" name="e8" value="4"/></td><td><input type="radio" name="e8" value="5"/></td></tr>
-        <tr><td>Overall, the performance of the instructor(s) met my needs and expectations.</td><td><input type="radio" name="e9" value="1"/></td><td><input type="radio" name="e9" value="2"/></td><td><input type="radio" name="e9" value="3"/></td><td><input type="radio" name="e9" value="4"/></td><td><input type="radio" name="e9" value="5"/></td></tr>
+        <tr><td>The instructor(s) were prepared.</td><td><input type="number" class="avg-input" id="e1" name="e1" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The instructor(s) used instructional time effectively.</td><td><input type="number" class="avg-input" id="e2" name="e2" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The instructor(s) demonstrated thorough knowledge of course content.</td><td><input type="number" class="avg-input" id="e3" name="e3" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The instructor(s) were able to answer questions clearly and understandably.</td><td><input type="number" class="avg-input" id="e4" name="e4" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The instructor(s) conducted the course in a skilled and competent manner.</td><td><input type="number" class="avg-input" id="e5" name="e5" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The instructor(s) encouraged student participation.</td><td><input type="number" class="avg-input" id="e6" name="e6" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The instructor(s) fostered a positive and stimulating learning environment.</td><td><input type="number" class="avg-input" id="e7" name="e7" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>The instructor(s) covered all of the course learning objectives.</td><td><input type="number" class="avg-input" id="e8" name="e8" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
+        <tr><td>Overall, the performance of the instructor(s) met my needs and expectations.</td><td><input type="number" class="avg-input" id="e9" name="e9" min="1" max="5" step="0.01" inputmode="decimal" placeholder="--"/></td></tr>
       </tbody>
     </table>
   </div>
@@ -449,24 +451,17 @@ document.getElementById("session_code").addEventListener("change", async functio
           document.getElementById("agencies").value = stats.agencies.join("\n");
           document.getElementById("agencies").classList.add("auto-filled");
         }
-        // Fill Section D averages as radio selections
-        if (stats.eval_d) {
-          for (const [key, val] of Object.entries(stats.eval_d)) {
-            const dNum = key.replace("cops_d","d");
-            const rounded = Math.round(val);
-            const radio = document.querySelector('input[name="'+dNum+'"][value="'+rounded+'"]');
-            if (radio) { radio.checked = true; radio.closest(".opt").classList.add("selected"); }
+        // Fill Section D and E averages (exact class averages from the post-test)
+        [stats.eval_d, stats.eval_e].forEach(group => {
+          if (!group) return;
+          for (const [key, val] of Object.entries(group)) {
+            const el = document.getElementById(key.replace("cops_", ""));
+            if (el && val !== null && val !== "" && !isNaN(val)) {
+              el.value = parseFloat(val).toFixed(2);
+              el.classList.add("auto-filled");
+            }
           }
-        }
-        // Fill Section E averages as radio selections
-        if (stats.eval_e) {
-          for (const [key, val] of Object.entries(stats.eval_e)) {
-            const eNum = key.replace("cops_e","e");
-            const rounded = Math.round(val);
-            const radio = document.querySelector('input[name="'+eNum+'"][value="'+rounded+'"]');
-            if (radio) { radio.checked = true; radio.closest(".opt").classList.add("selected"); }
-          }
-        }
+        });
         // Fill non-sworn LE count (dispatchers are non-sworn)
         document.getElementById("cnt_nonsworn").value = stats.n_post || stats.n_pre;
         document.getElementById("cnt_nonsworn").classList.add("auto-filled");
@@ -493,16 +488,10 @@ document.getElementById("btn-submit").addEventListener("click", async function()
   const sess = document.getElementById("session_code").value;
   if (!sess) { showError("Please select a session."); btn.disabled = false; btn.textContent = "Submit Instructor Report"; return; }
 
-  // Collect all radio values for D and E
+  // Collect Section D and E averages
   const likert = {};
-  for (let i = 1; i <= 10; i++) {
-    const r = document.querySelector('input[name="d'+i+'"]:checked');
-    likert["d"+i] = r ? r.value : "";
-  }
-  for (let i = 1; i <= 9; i++) {
-    const r = document.querySelector('input[name="e'+i+'"]:checked');
-    likert["e"+i] = r ? r.value : "";
-  }
+  for (let i = 1; i <= 10; i++) { likert["d"+i] = document.getElementById("d"+i).value; }
+  for (let i = 1; i <= 9; i++) { likert["e"+i] = document.getElementById("e"+i).value; }
 
   const payload = {
     form_type: "instructor_report",
